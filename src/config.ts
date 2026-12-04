@@ -66,7 +66,23 @@ export interface FolderIdentity {
   appRoot?: string;
 }
 
-const GLOBAL_DIR = join(homedir(), ".workser");
+/**
+ * Which Workser app's folder this command works with (3 Dec 2026). The installed app keeps `~/.workser` and a
+ * development run `~/.workser-dev` (the desktop's `workser-home.ts`, 1 Dec), each with its own `session.json` and
+ * daemon socket. This used to be `~/.workser` always, so an AI agent in the development app ran `workser project sync`
+ * through the INSTALLED app's daemon and production Workser, which had never heard of the app ("web app not found").
+ * Same rule as the app: `WORKSER_HOME`, else `~/.workser-dev` for a run the dev scripts started, else `~/.workser`.
+ */
+export function workserGlobalDir(env: NodeJS.ProcessEnv = process.env, home: string = homedir()): string {
+  const override = env.WORKSER_HOME?.trim();
+  if (override) return override;
+  const node = (env.NODE_ENV ?? "").trim().toLowerCase();
+  const workser = (env.WORKSER_ENV ?? "").trim().toLowerCase();
+  const devRun = node === "development" && (workser === "dev" || workser === "local");
+  return join(home, devRun ? ".workser-dev" : ".workser");
+}
+
+const GLOBAL_DIR = workserGlobalDir();
 const SESSION_FILE = join(GLOBAL_DIR, "session.json");
 
 export function readSession(): Session {
