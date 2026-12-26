@@ -32,8 +32,8 @@ Settings — `workser env` — are their own topic: `workser help env`.
 
 ## Notes that matter
 
-- **`verify` gates "done".** Run `workser verify --json` before you say a task is
-  finished. `"ok": false` means fix the listed errors and re-run — a green build is
+- **`verify` is for code you changed.** Run `workser verify --json` before you say
+  that work is finished; work with no code change needs none. `"ok": false` means fix the listed errors and re-run — a green build is
   the bar, not your reading of the diff.
 - **`deploy` without `--env` is a preview.** Preview first when the change is
   risky; `--env production` (or the older `--prod`, which means the same) puts it

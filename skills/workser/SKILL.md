@@ -59,7 +59,6 @@ starts lower: a developer wanting their own agent code, knowing this exists.
 ```
 workser status         # connection + pinned project + latest deploy
 workser whoami         # who am I / which workspace
-workser verify         # typecheck/lint/build — gate "done" on this
 workser doctor         # endpoint, mode, token presence, project
 ```
 
@@ -99,9 +98,10 @@ move between its projects (`--project <id>`, or `cd`); another org returns
    `awaiting_approval` (exit 5): say so and **stop this turn**. Never a retry
    loop or sleep-and-recheck; it just times out. Works next time, once approved.
 6. **Never ask for or store credentials.** Orbit handles auth; you never see keys.
-7. **Verify before "done".** Run `workser verify --json` (typecheck/lint/build).
-   On `"ok": false`, fix what it lists and re-run until it passes — a green build
-   is the bar, not your own judgement.
+7. **Changed an app's code? Verify it.** Run `workser verify --json`
+   (typecheck/lint/build) after your last edit, and fix what it lists until it
+   passes. Only then: never to look around, and never for work with no code in it
+   (a video, a picture, a document, a message, a plan, handing work on).
 8. **The project's own infra is the default — db, bucket, auth.** Don't reach
    past it for one you know better; the owner may name another provider and that
    is theirs to decide, so ask rather than drift. Media always goes to storage
